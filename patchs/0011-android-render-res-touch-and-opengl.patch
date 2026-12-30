@@ -1,9 +1,9 @@
 diff --git a/code/graphics/2d.cpp b/code/graphics/2d.cpp
-index 67196cba37b5fd43d0860f7737d8ea607c9be6b0..677ba9e4f7d30c0668e47089ec1055ff7af63a85 100644
+index e481c38ebd890cc002bd13fc1a1318114f0b4ce1..43a6a742606b05de9c48bad6413dc8774cbc2966 100644
 --- a/code/graphics/2d.cpp
 +++ b/code/graphics/2d.cpp
-@@ -2180,25 +2180,38 @@ void gr_screen_resize(int width, int height)
- 	gr_setup_viewport();
+@@ -2211,25 +2211,38 @@ void gr_screen_resize(int width, int height)
+ 	}
  }
  
 -void gr_window_to_render_pos(float& x, float& y)
@@ -20,11 +20,11 @@ index 67196cba37b5fd43d0860f7737d8ea607c9be6b0..677ba9e4f7d30c0668e47089ec1055ff
 +		if (SDL_GetWindowSize(window, &width, &height) && width > 0 && height > 0) {
 +			return std::make_pair(width, height);
 +		}
- 	}
++	}
 +#endif
 +	if (Cmdline_window_res && Cmdline_window_res->first > 0 && Cmdline_window_res->second > 0) {
 +		return Cmdline_window_res;
-+	}
+ 	}
 +	return std::nullopt;
 +}
  
@@ -53,10 +53,10 @@ index 67196cba37b5fd43d0860f7737d8ea607c9be6b0..677ba9e4f7d30c0668e47089ec1055ff
  
  int gr_get_resolution_class(int width, int height)
 diff --git a/code/graphics/2d.h b/code/graphics/2d.h
-index 5533eff388e0e1eda6328970ac03a801d8acc1c5..b9fc2da412b9c2be2c8cb92aa1fcdcdfc955c4c5 100644
+index 7996be29def39ed702b4fb34dd175d9516afca5d..b4b116ecd45299b2596589c0488ef0e9323dc25f 100644
 --- a/code/graphics/2d.h
 +++ b/code/graphics/2d.h
-@@ -1162,11 +1162,12 @@ extern void gr_screen_resize(int width, int height);
+@@ -1231,11 +1231,12 @@ extern void gr_screen_resize(int width, int height);
  extern int gr_get_resolution_class(int width, int height);
  
  /**
@@ -71,7 +71,7 @@ index 5533eff388e0e1eda6328970ac03a801d8acc1c5..b9fc2da412b9c2be2c8cb92aa1fcdcdf
   * factors with no offset, so they are equally valid for absolute positions and for deltas.
   *
   * Note that this is unrelated to the gr_resize_screen_pos() family, which handles the retail
-@@ -1175,7 +1176,7 @@ extern int gr_get_resolution_class(int width, int height);
+@@ -1244,7 +1245,7 @@ extern int gr_get_resolution_class(int width, int height);
  void gr_window_to_render_pos(float& x, float& y);
  
  /**
@@ -81,10 +81,10 @@ index 5533eff388e0e1eda6328970ac03a801d8acc1c5..b9fc2da412b9c2be2c8cb92aa1fcdcdf
   * @see gr_window_to_render_pos
   */
 diff --git a/code/graphics/opengl/gropengl.cpp b/code/graphics/opengl/gropengl.cpp
-index 8582c98b479958593d458f5ca8e4f6215ad67079..9bcd1fa07f7cc424f52a210711ce5da9a33c946a 100644
+index 4244169eed435b8376b99a20ca5eb42e88d50de6..5965b00771b77b8931f62a1bcfc003aa5ddc4952 100644
 --- a/code/graphics/opengl/gropengl.cpp
 +++ b/code/graphics/opengl/gropengl.cpp
-@@ -48,6 +48,9 @@
+@@ -49,6 +49,9 @@
  
  #include "backends/imgui_impl_opengl3.h"
  
@@ -94,7 +94,7 @@ index 8582c98b479958593d458f5ca8e4f6215ad67079..9bcd1fa07f7cc424f52a210711ce5da9
  #include <glad/glad.h>
  
  // minimum GL / GLES version we can reliably support is 3.2
-@@ -160,12 +163,25 @@ void gr_opengl_flip()
+@@ -164,12 +167,25 @@ void gr_opengl_flip()
  			present_source = GammaBlit_framebuffer;
  		}
  
@@ -122,10 +122,10 @@ index 8582c98b479958593d458f5ca8e4f6215ad67079..9bcd1fa07f7cc424f52a210711ce5da9
  
  		GL_state.BindFrameBuffer(0, GL_READ_FRAMEBUFFER);
 diff --git a/code/osapi/osapi.cpp b/code/osapi/osapi.cpp
-index 319a193db8bf517c79001898f534fcf7f886cba2..1a335356affeee5f80230d97d4c10759bd9f8ddb 100644
+index 8104d637794e7ba880b14afed9f82b0008230788..f32c1057679303c640ff18b8fd065ccfd1f5930b 100644
 --- a/code/osapi/osapi.cpp
 +++ b/code/osapi/osapi.cpp
-@@ -695,6 +695,8 @@ namespace os
+@@ -718,6 +718,8 @@ namespace os
  		return mainViewPort;
  	}
  	void closeAllViewports() {
